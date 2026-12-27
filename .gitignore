@@ -1,0 +1,23 @@
+# Built application files
+*.apk
+*.aab
+*.dex
+*.class
+
+# Gradle and IDE
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Never commit signing keys or vault data
+*.jks
+*.keystore
+*.vvault
+*.vvexport
+secrets.properties
