@@ -77,9 +77,8 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
-    implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    debugImplementation(libs.androidx.ui.tooling)
+    // No ui-tooling: in debug builds it adds an exported PreviewActivity, which the manifest check refuses.
     implementation(libs.androidx.biometric)
     // biometric 1.1.0 pulls an old fragment; pin a current one to match activity-compose.
     implementation(libs.androidx.fragment)
