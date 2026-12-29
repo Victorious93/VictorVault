@@ -1,7 +1,7 @@
 # VictorVault roadmap
 
-Status: **plan only.** No app code exists yet. Every phase below is *planned*, not built, unless its
-status line says otherwise. Security design and test plan: [docs/SECURITY.md](docs/SECURITY.md).
+Status: **Phase 1 built** (PR #3), not yet checked on a phone. Every other phase below is *planned*, not
+built, unless its status line says otherwise. Security design and test plan: [docs/SECURITY.md](docs/SECURITY.md).
 Living guide: [docs/VictorVault-Guide.md](docs/VictorVault-Guide.md).
 
 ## Goal
@@ -34,7 +34,9 @@ Status: **built in PR #1** (docs and CI only).
 
 ### Phase 1: core vault (no autofill)
 
-Status: planned. Starts only on the owner's word.
+Status: **built in PR #3; CI green is required to merge.** Crypto and file format tested on the JVM in CI.
+Not run on a phone yet: the manual device check in [docs/PHASE1_DEVICE_CHECK.md](docs/PHASE1_DEVICE_CHECK.md)
+is the remaining exit criterion.
 
 Scope:
 
@@ -55,7 +57,9 @@ Scope:
   after a short timeout.
 - Encrypted export and import of VictorVault's own format, with its own export password. This is the
   backup path, so it ships with the vault rather than later.
-- Manifest: no `INTERNET`, no other permission except `USE_BIOMETRIC`. `android:allowBackup="false"` and data
+- Manifest: no `INTERNET`, no other permission except `USE_BIOMETRIC`. Two library-added entries are
+  allowed and listed in `scripts/check-manifest.py`: `USE_FINGERPRINT` (androidx.biometric, for Android
+  8.0/8.1) and androidx.core's signature-level `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. `android:allowBackup="false"` and data
   extraction rules that exclude the vault (Keystore keys do not move to a new device, so a cloud copy
   would be unusable and only adds exposure).
 
@@ -64,10 +68,10 @@ manifest and fails if any permission outside the allowed list appears.
 
 Exit criteria:
 
-- Every stress test in [SECURITY.md](docs/SECURITY.md#stress-tests) exists and passes in CI.
+- Every stress test in [SECURITY.md](docs/SECURITY.md#stress-tests) exists and passes in CI. **Done.**
 - Manual device check on a real phone: create, lock, unlock by password, unlock by biometric, export,
-  wipe app data, import, entries match.
-- README states plainly that the vault has **not** had an independent security review.
+  wipe app data, import, entries match. **Not done yet.**
+- README states plainly that the vault has **not** had an independent security review. **Done.**
 
 ### Phase 2: autofill service
 
