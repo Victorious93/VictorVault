@@ -11,16 +11,22 @@ app and browser through Android's autofill framework.
 
 ## Current phase
 
-**Phase 0 (plan) — no app code yet.** Next is Phase 1, the core vault. Do not start Phase 1 until the
-owner says so.
+**Phase 1 (offline core vault) built** in PR #3; it still needs the phone check in
+[docs/PHASE1_DEVICE_CHECK.md](docs/PHASE1_DEVICE_CHECK.md). Next is Phase 2 (autofill), on the owner's word.
 
 ## Build and test
 
-Nothing to build yet. CI (`.github/workflows/docs.yml`) runs `python3 scripts/check-docs.py`, which checks
-that the required docs exist and that relative Markdown links resolve. Run it before you push.
+JDK 17, Android SDK 35. CI (`.github/workflows/android.yml`) runs, in order:
 
-From Phase 1 the commands will be `./gradlew assembleDebug`, `./gradlew testDebugUnitTest` and
-`./gradlew :crypto:test` (JDK 17). Update this section when they exist.
+```bash
+./gradlew :crypto:test
+./gradlew assembleDebug
+./gradlew testDebugUnitTest
+python3 scripts/check-manifest.py
+```
+
+`.github/workflows/docs.yml` runs `python3 scripts/check-docs.py` (required docs exist, relative links
+resolve). Run it before you push. `:crypto` is pure JVM, so its tests need no Android SDK.
 
 ## Rules for working here
 
@@ -34,6 +40,8 @@ From Phase 1 the commands will be `./gradlew assembleDebug`, `./gradlew testDebu
   parameters or change the file format without updating that document and the stress tests.
 - A vault that fails to decrypt is an error, never an empty vault. Never save over it.
 - Never commit vault files, exports, test passwords that look real, keystores or release keys.
+- New permissions go into `scripts/check-manifest.py`'s allowed list only together with a ROADMAP.md change
+  that the owner approved.
 - Write VictorVault's own code. Code from the owner's Victorious Browser may be ported with a source note.
   Do not copy code from VictorAuth/Aegis (GPL-3.0) or any other app.
 - 2FA/TOTP belongs in VictorAuth, not here.
