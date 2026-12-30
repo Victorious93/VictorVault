@@ -80,7 +80,7 @@ No IPC between the apps and no shared keys.
 ## Related fleet repos
 
 - [Victorious Browser](https://github.com/Victorious93/victorious-browser): current in-browser vault.
-- [Victor2FA](https://github.com/Victorious93/VictorAuth) (formerly VictorAuth): TOTP/2FA (Aegis fork, GPL-3.0).
+- [Victor2FA](https://github.com/Victorious93/Victor2FA) (formerly VictorAuth): TOTP/2FA (Aegis fork, GPL-3.0).
 - [VictorCloud](https://github.com/Victorious93/VictorCloud): home cloud, design only; a Phase 5 backup
   target.
 - [VictorLinux](https://github.com/Victorious93/VictorLinux): the owner's PC OS; a Phase 5 backup target.
