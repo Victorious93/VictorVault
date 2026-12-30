@@ -60,7 +60,7 @@ vault key --AES-GCM--> vault body (entries as JSON or CBOR)
 - The **vault key** is 256 random bits made once. It encrypts the body.
 - Each unlock method is a **slot** that wraps the same vault key. Changing the master password rewraps the
   vault key; it does not re-encrypt every entry. Removing biometric deletes its slot and its Keystore key.
-- The idea of wrapping one vault key in several slots is a common design (Aegis, which VictorAuth is
+- The idea of wrapping one vault key in several slots is a common design (Aegis, which Victor2FA is
   forked from, documents a similar one). VictorVault writes its own code and file format. No code is
   copied from Aegis (GPL-3.0).
 - Every save writes a new nonce. At one save per edit, the GCM random-nonce limit (2^32 encryptions per
