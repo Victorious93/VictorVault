@@ -18,7 +18,7 @@ Android's autofill framework, so the Victorious fleet has one vault instead of o
 | Offline first, no `INTERNET` permission until the backup phase is approved | A vault that cannot reach the network cannot leak over it. |
 | Master password plus optional biometric unlock | The password is the root of trust; biometric is a convenience wrapper around the same vault key. |
 | Encrypted export/import of its own format | The only backup path. Without it, losing the phone loses the vault. |
-| 2FA/TOTP stays in VictorAuth | One job per app. VictorAuth already does TOTP. |
+| 2FA/TOTP stays in Victor2FA (formerly VictorAuth) | One job per app. Victor2FA already does TOTP. |
 | Passkeys later, through Credential Manager | Needs Android 14+ and a stable vault first. |
 | Encrypted backup push/pull later (Phase 5); live sync not planned | Backup to the owner's own hardware is end-to-end encrypted on the phone. Live sync adds merge conflicts and a larger threat model, so it gets its own decision. |
 
@@ -159,6 +159,6 @@ Status: not planned. Needs its own decision before any work.
 
 ## Out of scope
 
-- TOTP codes (VictorAuth).
+- TOTP codes (Victor2FA).
 - Browser extension, desktop app.
 - Root-only features.

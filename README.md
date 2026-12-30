@@ -49,7 +49,7 @@ python3 scripts/check-manifest.py   # after assembleDebug: permission and export
 
 ## Related
 
-- [VictorAuth](https://github.com/Victorious93/VictorAuth) handles 2FA codes. VictorVault does not.
+- [Victor2FA](https://github.com/Victorious93/VictorAuth) (formerly VictorAuth) handles 2FA codes. VictorVault does not.
 - [Victorious Browser](https://github.com/Victorious93/victorious-browser) will move its saved passwords
   into VictorVault in Phase 3.
 

@@ -37,7 +37,7 @@ to do.** Next after that: Phase 2 (autofill). See [ROADMAP.md](../ROADMAP.md).
 | 2026-12-27 | VictorVault is its own app | Android allows one autofill service; a browser-only vault cannot fill other apps. |
 | 2026-12-27 | Offline first; no `INTERNET` in Phases 1 to 4 | Smallest attack surface while the vault is new. |
 | 2026-12-27 | Argon2id + AES-256-GCM + Keystore biometric slot | See [SECURITY.md](SECURITY.md#crypto-choices). |
-| 2026-12-27 | TOTP stays in VictorAuth | One job per app. |
+| 2026-12-27 | TOTP stays in VictorAuth (renamed Victor2FA on 2026-12-30) | One job per app. |
 | 2026-12-27 | Encrypted backup push/pull to VictorCloud or VictorLinux as Phase 5 | Owner asked for it if it can be done securely; end-to-end encrypted on the phone, no live sync. |
 | 2026-12-27 | Passkeys through Credential Manager in Phase 6 | Needs Android 14+ and a stable vault first. |
 | 2026-12-29 | License GPL-3.0; repo stays public; add to the fleet index | Owner left the three choices to Claude ("You decide"). GPL-3.0 matches VictorAuth and keeps copies of a password manager open. |
@@ -80,7 +80,7 @@ No IPC between the apps and no shared keys.
 ## Related fleet repos
 
 - [Victorious Browser](https://github.com/Victorious93/victorious-browser): current in-browser vault.
-- [VictorAuth](https://github.com/Victorious93/VictorAuth): TOTP/2FA (Aegis fork, GPL-3.0).
+- [Victor2FA](https://github.com/Victorious93/VictorAuth) (formerly VictorAuth): TOTP/2FA (Aegis fork, GPL-3.0).
 - [VictorCloud](https://github.com/Victorious93/VictorCloud): home cloud, design only; a Phase 5 backup
   target.
 - [VictorLinux](https://github.com/Victorious93/VictorLinux): the owner's PC OS; a Phase 5 backup target.

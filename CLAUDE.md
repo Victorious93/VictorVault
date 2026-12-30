@@ -43,8 +43,8 @@ resolve). Run it before you push. `:crypto` is pure JVM, so its tests need no An
 - New permissions go into `scripts/check-manifest.py`'s allowed list only together with a ROADMAP.md change
   that the owner approved.
 - Write VictorVault's own code. Code from the owner's Victorious Browser may be ported with a source note.
-  Do not copy code from VictorAuth/Aegis (GPL-3.0) or any other app.
-- 2FA/TOTP belongs in VictorAuth, not here.
+  Do not copy code from Victor2FA/Aegis (GPL-3.0) or any other app.
+- 2FA/TOTP belongs in Victor2FA (formerly VictorAuth), not here.
 - Commit author: `Victorious <Victorious93@users.noreply.github.com>`. Brand: "Victorious".
 - Open a PR; it merges when CI is green. Do not release, tag or deploy unless the owner asks.
 
